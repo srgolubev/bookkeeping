@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Article {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  titleRu           String
+  titleEn           String   @default("")
+  contentRu         String
+  contentEn         String   @default("")
+  excerptRu         String   @default("")
+  excerptEn         String   @default("")
+  coverImage        String   @default("")
+  published         Boolean  @default(false)
+  metaDescriptionRu String   @default("")
+  metaDescriptionEn String   @default("")
+  tags              String   @default("")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String   @default("")
+  message   String
+  createdAt DateTime @default(now())
+}

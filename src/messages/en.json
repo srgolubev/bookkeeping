@@ -1,0 +1,106 @@
+{
+    "nav": {
+        "home": "Home",
+        "services": "Bookkeeping",
+        "about": "About",
+        "blog": "Blog",
+        "contact": "Contact"
+    },
+    "hero": {
+        "title": "Professional Bookkeeping for Your Business",
+        "subtitle": "We help small businesses in New York City maintain accurate and timely financial records, so you can focus on growing your business.",
+        "cta": "Get a Consultation",
+        "learnMore": "Learn More"
+    },
+    "services": {
+        "title": "Bookkeeping",
+        "subtitle": "Complete bookkeeping services for small businesses in New York City",
+        "description": "We handle all your business accounting — from monthly bookkeeping to report preparation. You focus on your business, we handle the numbers.",
+        "includes": "What's Included",
+        "item1": {
+            "title": "General Bookkeeping",
+            "description": "Monthly tracking of all financial transactions, expense and income classification, general ledger maintenance."
+        },
+        "item2": {
+            "title": "Bank Reconciliation",
+            "description": "Monthly reconciliation of bank statements with your records to ensure data accuracy."
+        },
+        "item3": {
+            "title": "Financial Reporting",
+            "description": "Preparation of profit & loss statements, balance sheets, and cash flow reports."
+        },
+        "item4": {
+            "title": "QuickBooks Management",
+            "description": "Maintaining your bookkeeping in QuickBooks Online for efficient financial management."
+        },
+        "item5": {
+            "title": "Tax Season Preparation",
+            "description": "Organization and preparation of all financial documents for your CPA."
+        }
+    },
+    "why": {
+        "title": "Why Choose Us",
+        "experience": {
+            "title": "Experience & Qualifications",
+            "description": "Professional bookkeeping education in the United States."
+        },
+        "bilingual": {
+            "title": "We Speak Your Language",
+            "description": "We work in both Russian and English — no language barriers."
+        },
+        "local": {
+            "title": "NYC Expertise",
+            "description": "We understand the specifics of doing business in NYC: taxes, licenses, requirements."
+        },
+        "personal": {
+            "title": "Personal Approach",
+            "description": "Every client receives individual attention and solutions tailored to their business."
+        }
+    },
+    "about": {
+        "title": "About Us",
+        "subtitle": "Your Trusted Financial Partner",
+        "story": "I completed professional bookkeeping courses in the USA and help Russian-speaking entrepreneurs in New York City set up and maintain their accounting. I understand the specifics of running a small business in NYC — from reporting requirements to state tax regulations. My mission is to take this burden off your shoulders so you can focus on what you love.",
+        "credentials": "Certificates & Qualifications",
+        "cert1": "Bookkeeping Certificate (USA)",
+        "cert2": "Experience with QuickBooks Online",
+        "cert3": "Knowledge of NYC and New York State tax regulations"
+    },
+    "blog": {
+        "title": "Blog",
+        "subtitle": "Helpful tips for your business",
+        "readMore": "Read More",
+        "latestPosts": "Latest Posts",
+        "noPosts": "No published articles yet. Helpful tips are coming soon!",
+        "backToBlog": "← Back to Blog"
+    },
+    "contact": {
+        "title": "Contact",
+        "subtitle": "Get in touch for a free consultation",
+        "form": {
+            "name": "Your Name",
+            "email": "Email",
+            "phone": "Phone",
+            "message": "Message",
+            "submit": "Send",
+            "success": "Thank you! We'll get back to you shortly.",
+            "error": "An error occurred. Please try again."
+        },
+        "info": {
+            "phone": "347-222-9100",
+            "location": "Brooklyn, NY",
+            "hours": "Mon–Fri: 9:00 AM – 6:00 PM"
+        }
+    },
+    "footer": {
+        "description": "Professional bookkeeping for small businesses in New York City. We speak Russian and English.",
+        "quickLinks": "Quick Links",
+        "contactUs": "Contact Us",
+        "rights": "All rights reserved."
+    },
+    "cta": {
+        "title": "Ready to Get Your Books in Order?",
+        "subtitle": "Schedule a free consultation and learn how we can help your business.",
+        "button": "Schedule a Consultation"
+    }
+}
