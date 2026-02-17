@@ -137,6 +137,7 @@ export default function ArticleForm({ initialData }: ArticleFormProps) {
                         </label>
                         <div className="editor-container">
                             <TipTapEditor
+                                key={activeTab}
                                 content={activeTab === 'ru' ? formData.contentRu : formData.contentEn}
                                 onChange={(html) => {
                                     const field = activeTab === 'ru' ? 'contentRu' : 'contentEn';

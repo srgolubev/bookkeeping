@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/session';
+import { translateArticle } from '@/lib/ai';
 
 async function checkAuth() {
     const session = await getSession();
@@ -31,6 +32,40 @@ export async function PUT(
     const data = await req.json();
 
     try {
+        // Auto-translate if publishing and one language is missing
+        if (data.published) {
+            const hasRu = data.titleRu && data.contentRu;
+            const hasEn = data.titleEn && data.contentEn;
+
+            if (hasRu && !hasEn) {
+                try {
+                    const translated = await translateArticle(
+                        { title: data.titleRu, content: data.contentRu, excerpt: data.excerptRu || '', metaDescription: data.metaDescriptionRu || '' },
+                        'ru', 'en'
+                    );
+                    data.titleEn = translated.title;
+                    data.contentEn = translated.content;
+                    data.excerptEn = translated.excerpt;
+                    data.metaDescriptionEn = translated.metaDescription;
+                } catch (e) {
+                    console.error('Auto-translate RU→EN failed:', e);
+                }
+            } else if (hasEn && !hasRu) {
+                try {
+                    const translated = await translateArticle(
+                        { title: data.titleEn, content: data.contentEn, excerpt: data.excerptEn || '', metaDescription: data.metaDescriptionEn || '' },
+                        'en', 'ru'
+                    );
+                    data.titleRu = translated.title;
+                    data.contentRu = translated.content;
+                    data.excerptRu = translated.excerpt;
+                    data.metaDescriptionRu = translated.metaDescription;
+                } catch (e) {
+                    console.error('Auto-translate EN→RU failed:', e);
+                }
+            }
+        }
+
         const article = await prisma.article.update({
             where: { id },
             data: {

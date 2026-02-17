@@ -16,6 +16,7 @@ export default function TipTapEditor({ content, onChange }: TipTapEditorProps) {
             TiptapLink.configure({ openOnClick: false }),
         ],
         content,
+        immediatelyRender: false,
         onUpdate: ({ editor }) => {
             onChange(editor.getHTML());
         },

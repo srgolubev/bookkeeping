@@ -126,3 +126,45 @@ IMPORTANT: Return ONLY valid JSON, no markdown code fences.`;
         metaDescription: text.substring(0, 160),
     };
 }
+
+export async function translateArticle(
+    fields: { title: string; content: string; excerpt: string; metaDescription: string },
+    fromLang: 'ru' | 'en',
+    toLang: 'ru' | 'en'
+): Promise<{ title: string; content: string; excerpt: string; metaDescription: string }> {
+    const genAI = new GoogleGenerativeAI(process.env.GOOGLE_AI_API_KEY || '');
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+
+    const fromLabel = fromLang === 'ru' ? 'Russian' : 'English';
+    const toLabel = toLang === 'ru' ? 'Russian' : 'English';
+
+    const prompt = `Translate the following article fields from ${fromLabel} to ${toLabel}.
+Keep the same tone, SEO optimization, and HTML formatting. Do NOT add or remove HTML tags — preserve the exact structure.
+For metaDescription, keep it under 160 characters.
+
+Input JSON:
+${JSON.stringify(fields, null, 2)}
+
+Respond ONLY with valid JSON containing: title, content, excerpt, metaDescription. No markdown fences.`;
+
+    const result = await model.generateContent({
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.3,
+        } as never,
+    });
+
+    const text = result.response.text();
+
+    try {
+        const jsonMatch = text.match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+            return JSON.parse(jsonMatch[0]);
+        }
+    } catch (e) {
+        // fallback
+    }
+
+    throw new Error('Translation failed — could not parse response');
+}
